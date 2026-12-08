@@ -57,12 +57,10 @@ const ViewInvoicesPage = () => {
   const [customerEmail, setCustomerEmail] = useState('');
   const [isPosting, setIsPosting] = useState(false);
 
-  /*
-   * Fetch fulfillment values for standard invoices.
-   *
-   * If Allegheny invoices are stored in a different Firestore collection,
-   * add a second request here using that collection's actual name.
-   */
+  /* =========================
+     FULFILLMENT STATUS
+     ========================= */
+
   useEffect(() => {
     let isActive = true;
 
@@ -104,6 +102,10 @@ const ViewInvoicesPage = () => {
     };
   }, [invoices, db]);
 
+  /* =========================
+     SEARCH AND SORTING
+     ========================= */
+
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, viewingType, invoices, alleghenyCountyInvoices]);
@@ -140,6 +142,10 @@ const ViewInvoicesPage = () => {
       );
   }, [alleghenyCountyInvoices, searchTerm]);
 
+  /* =========================
+     PAGINATION
+     ========================= */
+
   const selectedInvoices =
     viewingType === 'standard'
       ? sortedInvoices
@@ -160,6 +166,10 @@ const ViewInvoicesPage = () => {
     indexOfLastInvoice
   );
 
+  /* =========================
+     INVOICE TYPE SELECTION
+     ========================= */
+
   const handleSelectInvoiceType = (invoiceType) => {
     setViewingType(invoiceType);
     setSearchTerm('');
@@ -171,6 +181,10 @@ const ViewInvoicesPage = () => {
     setSearchTerm('');
     setCurrentPage(1);
   };
+
+  /* =========================
+     EDIT AND DELETE
+     ========================= */
 
   const handleEdit = (invoiceId) => {
     navigate(`/edit-invoice/${invoiceId}`);
@@ -188,6 +202,7 @@ const ViewInvoicesPage = () => {
 
     try {
       await deleteInvoice(invoiceToDelete);
+
       setShowDeleteModal(false);
       setInvoiceToDelete(null);
     } catch (error) {
@@ -200,6 +215,10 @@ const ViewInvoicesPage = () => {
     setInvoiceToDelete(null);
   };
 
+  /* =========================
+     PDF DOWNLOAD
+     ========================= */
+
   const handleDownloadPDF = (invoice) => {
     if (viewingType === 'standard') {
       generateStandardPDF(invoice);
@@ -211,6 +230,10 @@ const ViewInvoicesPage = () => {
     }
   };
 
+  /* =========================
+     UPDATE FULFILLMENT
+     ========================= */
+
   const handleCheckboxChange = async (invoiceId) => {
     const previousStatus = Boolean(fulfilledOrders[invoiceId]);
     const newStatus = !previousStatus;
@@ -221,12 +244,8 @@ const ViewInvoicesPage = () => {
     }));
 
     try {
-      /*
-       * This preserves the existing "invoices" collection behavior.
-       * Change this collection name for Allegheny invoices if they are
-       * stored separately.
-       */
       const invoiceRef = doc(db, 'invoices', invoiceId);
+
       await updateDoc(invoiceRef, {
         fulfilled: newStatus,
       });
@@ -236,9 +255,16 @@ const ViewInvoicesPage = () => {
         [invoiceId]: previousStatus,
       }));
 
-      console.error('Unable to update fulfillment status:', error);
+      console.error(
+        'Unable to update fulfillment status:',
+        error
+      );
     }
   };
+
+  /* =========================
+     CUSTOMER WEBSITE POSTING
+     ========================= */
 
   const handlePostToCustomerWebsite = (invoice) => {
     setInvoiceToPost(invoice);
@@ -280,9 +306,19 @@ const ViewInvoicesPage = () => {
         customerLocation: invoiceToPost.customerLocation,
         products: invoiceToPost.products || [],
         tax: invoiceToPost.tax || 0,
+
+        // Preserve historical discount data for compatibility.
         discountType: invoiceToPost.discountType || 'percent',
         discountValue: invoiceToPost.discountValue || 0,
+
         totalPrice: invoiceToPost.totalPrice || 0,
+
+        // Optional invoice notes.
+        notes:
+          typeof invoiceToPost.notes === 'string'
+            ? invoiceToPost.notes.trim()
+            : '',
+
         fulfilled: invoiceToPost.fulfilled || false,
       });
 
@@ -307,8 +343,13 @@ const ViewInvoicesPage = () => {
     }
   };
 
+  /* =========================
+     PAGE NAVIGATION
+     ========================= */
+
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
+
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
@@ -318,10 +359,16 @@ const ViewInvoicesPage = () => {
   const hasNoInvoices =
     viewingType !== null && selectedInvoices.length === 0;
 
+  /* =========================
+     RENDER
+     ========================= */
+
   return (
     <main className="view-invoices-page">
       <header className="invoice-button-wrapper">
-        <h1 className="invoice">View Previous Invoices</h1>
+        <h1 className="invoice">
+          View Previous Invoices
+        </h1>
       </header>
 
       {viewingType === null ? (
@@ -371,7 +418,9 @@ const ViewInvoicesPage = () => {
             aria-label="Search invoices by customer name"
             placeholder="Search by customer name"
             value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={(event) =>
+              setSearchTerm(event.target.value)
+            }
           />
 
           {hasNoInvoices && (
@@ -390,11 +439,17 @@ const ViewInvoicesPage = () => {
                 const displayedInvoiceNumber =
                   indexOfFirstInvoice + index + 1;
 
+                const invoiceNotes =
+                  typeof invoice.notes === 'string'
+                    ? invoice.notes.trim()
+                    : '';
+
                 return (
                   <li
                     key={invoice.id}
                     className="invoice-item"
                   >
+                    {/* Delete Invoice */}
                     <button
                       type="button"
                       className="delete-invoice"
@@ -407,12 +462,14 @@ const ViewInvoicesPage = () => {
                       ×
                     </button>
 
+                    {/* Invoice Header */}
                     <div className="invoice-header">
                       <h2 className="invoice">
                         Invoice {displayedInvoiceNumber}
                       </h2>
                     </div>
 
+                    {/* Customer Details */}
                     <div className="invoice-details">
                       <p>
                         Customer Name:{' '}
@@ -429,6 +486,7 @@ const ViewInvoicesPage = () => {
                       </p>
                     </div>
 
+                    {/* Invoice Products */}
                     <div className="invoice-products">
                       <h3>Products</h3>
 
@@ -462,9 +520,7 @@ const ViewInvoicesPage = () => {
                                   Unit Price:{' '}
                                   {typeof product.unitPrice ===
                                   'number'
-                                    ? `$${product.unitPrice.toFixed(
-                                        2
-                                      )}`
+                                    ? `$${product.unitPrice.toFixed(2)}`
                                     : 'N/A'}
                                 </p>
                               </li>
@@ -476,6 +532,7 @@ const ViewInvoicesPage = () => {
                       )}
                     </div>
 
+                    {/* Invoice Actions */}
                     <div
                       className="invoice-actions"
                       aria-label={`Actions for invoice ${displayedInvoiceNumber}`}
@@ -489,9 +546,7 @@ const ViewInvoicesPage = () => {
 
                       <button
                         type="button"
-                        onClick={() =>
-                          handleDownloadPDF(invoice)
-                        }
+                        onClick={() => handleDownloadPDF(invoice)}
                       >
                         Download PDF
                       </button>
@@ -506,25 +561,32 @@ const ViewInvoicesPage = () => {
                       </button>
                     </div>
 
-                    <p>Tax: {invoice.tax ?? 0}%</p>
-
-                    <p>
-                      Discount:{' '}
-                      {invoice.discountType === 'percent'
-                        ? `${invoice.discountValue ?? 0}%`
-                        : typeof invoice.discountValue ===
-                            'number'
-                          ? `$${invoice.discountValue.toFixed(2)}`
-                          : '$0.00'}
+                    {/* Tax */}
+                    <p className="invoice-tax">
+                      Tax: {invoice.tax ?? 0}%
                     </p>
 
-                    <p>
+                    {/* Total Price */}
+                    <p className="invoice-total">
                       Total Price:{' '}
                       {typeof invoice.totalPrice === 'number'
                         ? `$${invoice.totalPrice.toFixed(2)}`
                         : 'N/A'}
                     </p>
 
+                    {/* Optional Invoice Notes */}
+                    {invoiceNotes && (
+                      <section
+                        className="invoice-notes"
+                        aria-label="Invoice notes"
+                      >
+                        <h3>Invoice Notes</h3>
+
+                        <p>{invoiceNotes}</p>
+                      </section>
+                    )}
+
+                    {/* Fulfillment Status */}
                     <div className="order-fulfilled">
                       <label>
                         <input
@@ -536,6 +598,7 @@ const ViewInvoicesPage = () => {
                             handleCheckboxChange(invoice.id)
                           }
                         />
+
                         Order fulfilled
                       </label>
                     </div>
@@ -545,6 +608,7 @@ const ViewInvoicesPage = () => {
             </ul>
           )}
 
+          {/* Pagination */}
           {totalPages > 1 && (
             <nav
               className="pagination"
@@ -570,9 +634,7 @@ const ViewInvoicesPage = () => {
                           ? 'page'
                           : undefined
                       }
-                      onClick={() =>
-                        handlePageChange(pageNumber)
-                      }
+                      onClick={() => handlePageChange(pageNumber)}
                     >
                       {pageNumber}
                     </button>
@@ -583,6 +645,10 @@ const ViewInvoicesPage = () => {
           )}
         </>
       )}
+
+      {/* =========================
+          POST INVOICE MODAL
+          ========================= */}
 
       {showPostForm && (
         <div
@@ -621,6 +687,19 @@ const ViewInvoicesPage = () => {
                 : 'N/A'}
             </p>
 
+            {/* Preview notes before posting */}
+            {typeof invoiceToPost?.notes === 'string' &&
+              invoiceToPost.notes.trim() && (
+                <section
+                  className="invoice-notes"
+                  aria-label="Invoice notes"
+                >
+                  <h3>Invoice Notes</h3>
+
+                  <p>{invoiceToPost.notes.trim()}</p>
+                </section>
+              )}
+
             <label htmlFor="customer-email">
               Customer Email
 
@@ -639,7 +718,10 @@ const ViewInvoicesPage = () => {
               />
             </label>
 
-            <button type="submit" disabled={isPosting}>
+            <button
+              type="submit"
+              disabled={isPosting}
+            >
               {isPosting ? 'Posting…' : 'Post Invoice'}
             </button>
 
@@ -653,6 +735,10 @@ const ViewInvoicesPage = () => {
           </form>
         </div>
       )}
+
+      {/* =========================
+          DELETE CONFIRMATION MODAL
+          ========================= */}
 
       {showDeleteModal && (
         <div

@@ -261,7 +261,7 @@ const Navbar = () => {
                   className={getNavLinkClass}
                   onClick={handleProtectedLinkClick}
                 >
-                  Revenue
+                  Reports
                 </NavLink>
               </li>
             </ul>

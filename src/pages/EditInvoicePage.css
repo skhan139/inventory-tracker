@@ -1,83 +1,234 @@
 /* src/pages/EditInvoicePage.css */
-.edit-invoice-page {
-    padding: 20px;
+
+/* =========================
+   PAGE HEADING
+   ========================= */
+
+.edit-invoice-page > h1::before {
+  content: "INVOICE MANAGEMENT";
+}
+
+/* =========================
+   INVOICE TYPE
+   ========================= */
+
+.edit-invoice-page .edit-invoice-type {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 4px;
+  padding: 16px 18px;
+  border: 1px solid rgba(216, 169, 40, 0.25);
+  border-radius: 12px;
+  background: var(--invoice-accent-soft);
+}
+
+.edit-invoice-page .edit-invoice-type span {
+  color: #927018;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.edit-invoice-page .edit-invoice-type strong {
+  color: var(--invoice-text);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+/* =========================
+   CUSTOMER DETAILS
+   ========================= */
+
+.edit-invoice-page .edit-customer-location {
+  grid-column: 1 / -1;
+}
+
+/* =========================
+   INVOICE NOTES
+   ========================= */
+
+.edit-invoice-page .invoice-notes-group {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.edit-invoice-page .invoice-notes-group textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--invoice-border);
+  border-radius: 11px;
+  outline: none;
+  color: var(--invoice-text);
+  background: var(--invoice-surface-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.edit-invoice-page .invoice-notes-group textarea:hover {
+  border-color: #c3cad4;
+}
+
+.edit-invoice-page .invoice-notes-group textarea:focus {
+  border-color: var(--invoice-accent);
+  background: white;
+  box-shadow: 0 0 0 4px var(--invoice-accent-soft);
+}
+
+.edit-invoice-page .invoice-notes-group textarea::placeholder {
+  color: #98a2b3;
+}
+
+.edit-invoice-page .edit-notes-description {
+  color: var(--invoice-muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+/* =========================
+   HISTORICAL PRICING
+   ========================= */
+
+.edit-invoice-page .edit-legacy-pricing {
+  grid-column: 1 / -1;
+  padding: 13px 15px;
+  border: 1px solid rgba(216, 169, 40, 0.25);
+  border-radius: 10px;
+  color: #745a11;
+  background: #fffaf0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   LOADING STATE
+   ========================= */
+
+.edit-invoice-page .edit-invoice-loading {
+  display: flex;
+  width: min(900px, 100%);
+  min-height: 220px;
+  margin: 0 auto;
+  padding: 32px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.edit-invoice-page .edit-invoice-loading p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.edit-invoice-page .edit-invoice-spinner {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--invoice-accent);
+  border-radius: 50%;
+  animation: edit-invoice-spin 750ms linear infinite;
+}
+
+@keyframes edit-invoice-spin {
+  to {
+    transform: rotate(360deg);
   }
-  
-  .edit-invoice-page h1 {
-    margin-bottom: 20px;
+}
+
+/* =========================
+   ERROR MESSAGE
+   ========================= */
+
+.edit-invoice-page .edit-invoice-error {
+  width: min(900px, 100%);
+  margin: 0 auto 20px;
+  padding: 15px 18px;
+  border: 1px solid rgba(180, 35, 24, 0.3);
+  border-radius: 12px;
+  color: #ffe4e0;
+  background: rgba(180, 35, 24, 0.86);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================
+   DISABLED CONTROLS
+   ========================= */
+
+.edit-invoice-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.edit-invoice-page .form-group input:disabled,
+.edit-invoice-page .form-group select:disabled,
+.edit-invoice-page .form-group textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.edit-invoice-page .quantity-controls button:disabled {
+  color: var(--invoice-muted);
+  background: var(--invoice-surface-muted);
+}
+
+.edit-invoice-page .invoice-form > button[type="submit"]:disabled {
+  box-shadow: none;
+  transform: none;
+}
+
+/* =========================
+   RESPONSIVE LAYOUT
+   ========================= */
+
+@media (max-width: 720px) {
+  .edit-invoice-page .edit-invoice-type {
+    padding: 14px;
   }
-  
-  .invoice-form {
-    display: flex;
-    flex-direction: column;
+
+  .edit-invoice-page .invoice-notes-group textarea {
+    min-height: 110px;
+    padding: 12px 14px;
   }
-  
-  .form-group {
-    margin-bottom: 15px;
+
+  .edit-invoice-page .edit-invoice-loading {
+    min-height: 180px;
+    padding: 24px;
+    border-radius: 18px;
   }
-  
-  .form-group label {
-    display: block;
-    margin-bottom: 5px;
+
+  .edit-invoice-page .edit-legacy-pricing {
+    font-size: 0.76rem;
   }
-  
-  .form-group input {
-    width: 100%;
-    padding: 8px;
-    box-sizing: border-box;
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .edit-invoice-page .edit-invoice-spinner {
+    animation: none;
   }
-  
-  .product-group {
-    margin-bottom: 20px;
-    padding: 10px;
-    border: 1px solid #dee2e6;
-    border-radius: 5px;
-  }
-  
-  .quantity-controls {
-    display: flex;
-    align-items: center;
-  }
-  
-  .quantity-controls button {
-    padding: 5px 10px;
-    margin: 0 5px;
-    background-color: #000;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .quantity-controls button:hover {
-    background-color: #0056b3;
-  }
-  
-  .quantity-controls span {
-    padding: 5px 10px;
-  }
-  
-  button[type="submit"],
-  button[type="button"] {
-    padding: 10px 20px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 10px;
-  }
-  
-  button[type="submit"]:hover,
-  button[type="button"]:hover {
-    background-color: #218838;
-  }
-  
-  .delete-product {
-    background-color: #dc3545;
-    margin-top: 10px;
-  }
-  
-  .delete-product:hover {
-    background-color: #c82333;
-  }
+}

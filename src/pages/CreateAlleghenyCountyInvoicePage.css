@@ -1,4 +1,6 @@
-/* CreateAlleghenyCountyInvoicePage.css */
+/* =========================
+   PAGE FOUNDATION
+   ========================= */
 
 .create-allegheny-county-invoice-page {
   --surface: rgba(255, 255, 255, 0.97);
@@ -6,25 +8,51 @@
   --text: #172033;
   --muted: #667085;
   --border: #e1e5ea;
+
   --accent: #d8a928;
   --accent-hover: #e6ba42;
   --accent-soft: rgba(216, 169, 40, 0.14);
+
   --danger: #b42318;
   --danger-soft: #fff1ef;
+
   --success: #087a55;
   --success-soft: #eaf9f3;
 
   min-height: 100vh;
   min-height: 100dvh;
+
   width: 100%;
-  padding: clamp(36px, 6vw, 78px) clamp(14px, 5vw, 64px);
+
+  padding:
+    clamp(36px, 6vw, 78px)
+    clamp(14px, 5vw, 64px);
+
   box-sizing: border-box;
+
   color: white;
+
   background:
-    radial-gradient(circle at 90% 0, rgba(216, 169, 40, 0.14), transparent 28rem),
-    linear-gradient(135deg, rgba(8, 13, 24, 0.96), rgba(14, 23, 39, 0.92)),
-    url('/src/assets/images/eggshellbg.jpg') center / cover fixed;
-  font-family: Inter, "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    radial-gradient(
+      circle at 90% 0,
+      rgba(216, 169, 40, 0.14),
+      transparent 28rem
+    ),
+    linear-gradient(
+      135deg,
+      rgba(8, 13, 24, 0.96),
+      rgba(14, 23, 39, 0.92)
+    ),
+    url('/src/assets/images/eggshellbg.jpg')
+      center / cover fixed;
+
+  font-family:
+    Inter,
+    "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
 .create-allegheny-county-invoice-page *,
@@ -32,6 +60,10 @@
 .create-allegheny-county-invoice-page *::after {
   box-sizing: border-box;
 }
+
+/* =========================
+   PAGE HEADER
+   ========================= */
 
 .create-allegheny-county-invoice-page .page-header,
 .create-allegheny-county-invoice-page .invoice-form {
@@ -45,16 +77,21 @@
 
 .create-allegheny-county-invoice-page .eyebrow {
   margin: 0 0 11px;
+
   color: var(--accent);
+
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.18em;
+
   text-transform: uppercase;
 }
 
 .create-allegheny-county-invoice-page h1 {
   margin: 0;
+
   color: white;
+
   font-size: clamp(2.3rem, 6vw, 4.4rem);
   font-weight: 760;
   letter-spacing: -0.055em;
@@ -63,67 +100,122 @@
 
 .create-allegheny-county-invoice-page .page-introduction {
   max-width: 680px;
+
   margin: 17px 0 0;
-  color: rgba(255, 255, 255, 0.62);
+
+  color: rgba(255, 255, 255, 0.68);
+
   font-size: 0.96rem;
   line-height: 1.65;
 }
 
+/* =========================
+   FORM STRUCTURE
+   ========================= */
+
 .create-allegheny-county-invoice-page .invoice-form {
   display: grid;
   gap: 20px;
+
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.create-allegheny-county-invoice-page .invoice-fields {
+  display: grid;
+  gap: 20px;
+
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  border: 0;
 }
 
 .create-allegheny-county-invoice-page .form-section {
   padding: clamp(22px, 4vw, 38px);
+
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 22px;
+
   color: var(--text);
   background: var(--surface);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.22);
 }
+
+/* =========================
+   SECTION HEADINGS
+   ========================= */
 
 .create-allegheny-county-invoice-page .section-heading {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+
+  grid-template-columns:
+    42px minmax(0, 1fr);
+
   gap: 14px;
+
   margin-bottom: 28px;
+
   align-items: start;
 }
 
 .create-allegheny-county-invoice-page .section-heading > span {
   display: grid;
+
   width: 42px;
   height: 42px;
+
   place-items: center;
+
   border-radius: 13px;
+
   color: #17130a;
   background: var(--accent);
+
   font-size: 0.76rem;
   font-weight: 850;
 }
 
 .create-allegheny-county-invoice-page .section-heading h2 {
   margin: 0 0 5px;
+
   color: var(--text);
+
   font-size: 1.25rem;
   letter-spacing: -0.025em;
 }
 
 .create-allegheny-county-invoice-page .section-heading p {
   margin: 0;
+
   color: var(--muted);
+
   font-size: 0.84rem;
   line-height: 1.5;
 }
 
 .create-allegheny-county-invoice-page .section-heading-with-action {
-  grid-template-columns: 42px minmax(0, 1fr) auto;
+  grid-template-columns:
+    42px minmax(0, 1fr) auto;
 }
+
+/* =========================
+   FORM GRID
+   ========================= */
 
 .create-allegheny-county-invoice-page .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
   gap: 18px;
 }
 
@@ -138,41 +230,189 @@
 
 .create-allegheny-county-invoice-page .form-group label {
   display: block;
+
   margin: 0 0 7px;
+
   color: #344054;
+
   font-size: 0.78rem;
   font-weight: 720;
 }
+
+/* =========================
+   FORM INPUTS
+   ========================= */
 
 .create-allegheny-county-invoice-page input,
 .create-allegheny-county-invoice-page select,
 .create-allegheny-county-invoice-page textarea {
   width: 100%;
+  min-width: 0;
   min-height: 48px;
+
   padding: 0 13px;
+  margin: 0;
+
   border: 1px solid var(--border);
   border-radius: 10px;
+
   outline: none;
+
   color: var(--text);
   background: var(--surface-muted);
+
   font: inherit;
   font-size: 0.9rem;
-  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .create-allegheny-county-invoice-page textarea {
-  min-height: 105px;
-  padding-block: 12px;
+  min-height: 120px;
+
+  padding: 14px;
+
+  line-height: 1.6;
+
   resize: vertical;
+}
+
+.create-allegheny-county-invoice-page textarea::placeholder {
+  color: #98a2b3;
+}
+
+.create-allegheny-county-invoice-page input:hover,
+.create-allegheny-county-invoice-page select:hover,
+.create-allegheny-county-invoice-page textarea:hover {
+  border-color: #c3cad4;
 }
 
 .create-allegheny-county-invoice-page input:focus,
 .create-allegheny-county-invoice-page select:focus,
 .create-allegheny-county-invoice-page textarea:focus {
   border-color: var(--accent);
+
   background: white;
-  box-shadow: 0 0 0 4px var(--accent-soft);
+
+  box-shadow:
+    0 0 0 4px var(--accent-soft);
 }
+
+/* =========================
+   AUTO-GENERATED INVOICE NUMBER
+   ========================= */
+
+.create-allegheny-county-invoice-page .generated-number-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+.create-allegheny-county-invoice-page .auto-generated-input {
+  min-height: 48px;
+
+  padding-right: 75px;
+
+  border: 1px solid
+    rgba(216, 169, 40, 0.35);
+
+  color: #80651c;
+  background: #faf5e5;
+
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  font-variant-numeric: tabular-nums;
+
+  cursor: default;
+}
+
+.create-allegheny-county-invoice-page .auto-generated-input:hover {
+  border-color: var(--accent);
+}
+
+.create-allegheny-county-invoice-page .auto-generated-input:focus {
+  border-color: var(--accent);
+
+  background: #faf5e5;
+
+  box-shadow:
+    0 0 0 4px var(--accent-soft);
+}
+
+.create-allegheny-county-invoice-page .generated-number-label {
+  position: absolute;
+
+  top: 50%;
+  right: 12px;
+
+  transform: translateY(-50%);
+
+  padding: 5px 8px;
+
+  border: 1px solid
+    rgba(216, 169, 40, 0.28);
+
+  border-radius: 6px;
+
+  color: #80651c;
+  background: var(--accent-soft);
+
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  pointer-events: none;
+}
+
+/* =========================
+   TAX INFORMATION
+   ========================= */
+
+.create-allegheny-county-invoice-page .tax-information {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding: 18px;
+
+  border: 1px solid
+    rgba(216, 169, 40, 0.28);
+
+  border-radius: 12px;
+
+  background: var(--accent-soft);
+}
+
+.create-allegheny-county-invoice-page .tax-information > div {
+  display: grid;
+  gap: 6px;
+}
+
+.create-allegheny-county-invoice-page .tax-information span {
+  color: #80651c;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.create-allegheny-county-invoice-page .tax-information strong {
+  color: #5f490c;
+
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+/* =========================
+   PACKET LIST
+   ========================= */
 
 .create-allegheny-county-invoice-page .packet-list {
   display: grid;
@@ -181,26 +421,38 @@
 
 .create-allegheny-county-invoice-page .product-group {
   position: relative;
+
   min-width: 0;
+
   margin: 0;
   padding: 24px;
+
   border: 1px solid var(--border);
   border-radius: 15px;
+
   background: var(--surface-muted);
 }
 
 .create-allegheny-county-invoice-page .product-group legend {
   padding: 0 8px;
+
   color: #927018;
+
   font-size: 0.7rem;
   font-weight: 850;
   letter-spacing: 0.12em;
+
   text-transform: uppercase;
 }
 
 .create-allegheny-county-invoice-page .packet-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
 }
+
+/* =========================
+   CURRENCY INPUTS
+   ========================= */
 
 .create-allegheny-county-invoice-page .currency-input {
   position: relative;
@@ -208,172 +460,434 @@
 
 .create-allegheny-county-invoice-page .currency-input > span {
   position: absolute;
+
   z-index: 1;
+
   top: 50%;
   left: 13px;
+
   color: var(--muted);
+
   transform: translateY(-50%);
+
+  pointer-events: none;
 }
 
 .create-allegheny-county-invoice-page .currency-input input {
   padding-left: 28px;
 }
 
+/* =========================
+   INDIVIDUAL PACKET TOTALS
+   ========================= */
+
 .create-allegheny-county-invoice-page .packet-summary {
-  margin-top: 16px;
-  padding: 12px 14px;
-  border: 1px solid rgba(216, 169, 40, 0.22);
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-top: 18px;
+  padding: 15px;
+
+  border: 1px solid
+    rgba(216, 169, 40, 0.22);
+
   border-radius: 10px;
+
   color: #5f490c;
   background: var(--accent-soft);
-  font-size: 0.82rem;
 }
+
+.create-allegheny-county-invoice-page .packet-summary > div {
+  display: grid;
+  gap: 5px;
+}
+
+.create-allegheny-county-invoice-page .packet-summary span {
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.create-allegheny-county-invoice-page .packet-summary strong {
+  font-size: 1.02rem;
+  font-weight: 800;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
 
 .create-allegheny-county-invoice-page .add-product,
 .create-allegheny-county-invoice-page .delete-product,
 .create-allegheny-county-invoice-page .invoice-button,
 .create-allegheny-county-invoice-page .back-button {
   display: inline-flex;
+
   min-height: 44px;
+
   padding: 0 16px;
+
   align-items: center;
   justify-content: center;
+
   border-radius: 10px;
+
   font: inherit;
   font-size: 0.81rem;
   font-weight: 750;
+
   text-decoration: none;
+
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
 }
 
 .create-allegheny-county-invoice-page .add-product,
 .create-allegheny-county-invoice-page .invoice-button {
   border: 1px solid var(--accent);
+
   color: #17130a;
   background: var(--accent);
 }
 
-.create-allegheny-county-invoice-page .add-product:hover,
+.create-allegheny-county-invoice-page .add-product:hover:not(:disabled),
 .create-allegheny-county-invoice-page .invoice-button:hover:not(:disabled) {
   background: var(--accent-hover);
-  box-shadow: 0 10px 24px rgba(175, 130, 18, 0.2);
+
+  box-shadow:
+    0 10px 24px rgba(175, 130, 18, 0.2);
+
   transform: translateY(-1px);
+}
+
+.create-allegheny-county-invoice-page .add-packet-bottom {
+  width: 100%;
+
+  margin-top: 18px;
+
+  border: 1px dashed
+    rgba(175, 130, 18, 0.45);
+
+  color: #80651c;
+  background: var(--accent-soft);
+}
+
+.create-allegheny-county-invoice-page .add-packet-bottom:hover:not(:disabled) {
+  color: #17130a;
+  background: var(--accent);
 }
 
 .create-allegheny-county-invoice-page .delete-product {
   min-height: 38px;
+
   margin-top: 14px;
-  border: 1px solid rgba(180, 35, 24, 0.16);
+
+  border: 1px solid
+    rgba(180, 35, 24, 0.16);
+
   color: var(--danger);
   background: var(--danger-soft);
 }
 
-.create-allegheny-county-invoice-page .delete-product:hover {
+.create-allegheny-county-invoice-page .delete-product:hover:not(:disabled) {
   color: white;
+
   border-color: var(--danger);
   background: var(--danger);
 }
 
+/* =========================
+   PACKET COUNT
+   ========================= */
+
+.create-allegheny-county-invoice-page .packet-count-summary {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 16px;
+  padding: 12px 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface-muted);
+}
+
+.create-allegheny-county-invoice-page .packet-count-summary span {
+  color: var(--muted);
+
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.create-allegheny-county-invoice-page .packet-count-summary strong {
+  color: var(--text);
+
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* =========================
+   INVOICE TOTALS
+   ========================= */
+
 .create-allegheny-county-invoice-page .totals-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
   gap: 10px;
+
   margin: 0;
 }
 
 .create-allegheny-county-invoice-page .totals-grid > div {
+  min-width: 0;
+
   padding: 16px;
+
   border: 1px solid var(--border);
   border-radius: 12px;
+
   background: var(--surface-muted);
 }
 
 .create-allegheny-county-invoice-page .totals-grid dt {
   color: var(--muted);
+
   font-size: 0.72rem;
   font-weight: 700;
 }
 
 .create-allegheny-county-invoice-page .totals-grid dd {
   margin: 7px 0 0;
+
   color: var(--text);
-  font-size: 1.12rem;
+
+  font-size: clamp(1rem, 2vw, 1.3rem);
   font-weight: 800;
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
 }
 
 .create-allegheny-county-invoice-page .totals-grid .grand-total {
-  border-color: rgba(216, 169, 40, 0.35);
+  border-color:
+    rgba(216, 169, 40, 0.35);
+
   background: var(--accent-soft);
 }
 
-.create-allegheny-county-invoice-page .notes-group {
-  margin-top: 22px;
+.create-allegheny-county-invoice-page .grand-total dt,
+.create-allegheny-county-invoice-page .grand-total dd {
+  color: #5f490c;
 }
+
+/* =========================
+   REPORTING INFORMATION
+   ========================= */
+
+.create-allegheny-county-invoice-page .reporting-notice {
+  margin-top: 20px;
+  padding: 16px 18px;
+
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 9px;
+
+  background: var(--surface-muted);
+}
+
+.create-allegheny-county-invoice-page .reporting-notice strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--text);
+
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.create-allegheny-county-invoice-page .reporting-notice p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   OPTIONAL INVOICE NOTES
+   ========================= */
+
+.create-allegheny-county-invoice-page .notes-group {
+  margin-top: 24px;
+}
+
+.create-allegheny-county-invoice-page .notes-group textarea {
+  min-height: 130px;
+}
+
+.create-allegheny-county-invoice-page .field-help {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--muted);
+
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   FORM ACTIONS
+   ========================= */
 
 .create-allegheny-county-invoice-page .form-actions {
   display: flex;
+
   padding-top: 4px;
+
   align-items: center;
   justify-content: flex-end;
+
   gap: 10px;
 }
 
+.create-allegheny-county-invoice-page .invoice-button {
+  min-height: 50px;
+  padding-inline: 24px;
+}
+
 .create-allegheny-county-invoice-page .back-button {
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  min-height: 50px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.16);
+
   color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.06);
+
+  background:
+    rgba(255, 255, 255, 0.06);
 }
 
 .create-allegheny-county-invoice-page .back-button:hover {
   color: white;
-  border-color: rgba(216, 169, 40, 0.45);
-  background: rgba(216, 169, 40, 0.1);
+
+  border-color:
+    rgba(216, 169, 40, 0.45);
+
+  background:
+    rgba(216, 169, 40, 0.1);
+}
+
+/* =========================
+   SAVING STATE
+   ========================= */
+
+.create-allegheny-county-invoice-page button:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.6;
+
+  transform: none;
+  box-shadow: none;
 }
 
 .create-allegheny-county-invoice-page .invoice-button:disabled {
   cursor: wait;
-  opacity: 0.65;
 }
+
+.create-allegheny-county-invoice-page input:disabled,
+.create-allegheny-county-invoice-page select:disabled,
+.create-allegheny-county-invoice-page textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================
+   STATUS MESSAGES
+   ========================= */
 
 .create-allegheny-county-invoice-page .success-message,
 .create-allegheny-county-invoice-page .error-message {
   padding: 14px 16px;
+
   border-radius: 11px;
+
   font-size: 0.86rem;
   font-weight: 680;
+  line-height: 1.5;
 }
 
 .create-allegheny-county-invoice-page .success-message {
-  border: 1px solid rgba(8, 122, 85, 0.2);
+  border: 1px solid
+    rgba(8, 122, 85, 0.2);
+
   color: var(--success);
   background: var(--success-soft);
 }
 
 .create-allegheny-county-invoice-page .error-message {
-  border: 1px solid rgba(180, 35, 24, 0.2);
+  border: 1px solid
+    rgba(180, 35, 24, 0.2);
+
   color: var(--danger);
   background: var(--danger-soft);
 }
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
 
 .create-allegheny-county-invoice-page button:focus-visible,
 .create-allegheny-county-invoice-page a:focus-visible,
 .create-allegheny-county-invoice-page input:focus-visible,
 .create-allegheny-county-invoice-page select:focus-visible,
 .create-allegheny-county-invoice-page textarea:focus-visible {
-  outline: 3px solid rgba(216, 169, 40, 0.42);
+  outline: 3px solid
+    rgba(216, 169, 40, 0.42);
+
   outline-offset: 3px;
 }
 
+/* =========================
+   TABLET
+   ========================= */
+
 @media (max-width: 840px) {
   .create-allegheny-county-invoice-page .packet-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 
   .create-allegheny-county-invoice-page .totals-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 }
+
+/* =========================
+   MOBILE
+   ========================= */
 
 @media (max-width: 600px) {
   .create-allegheny-county-invoice-page {
@@ -386,12 +900,14 @@
 
   .create-allegheny-county-invoice-page .form-grid,
   .create-allegheny-county-invoice-page .packet-grid,
-  .create-allegheny-county-invoice-page .totals-grid {
+  .create-allegheny-county-invoice-page .totals-grid,
+  .create-allegheny-county-invoice-page .tax-information {
     grid-template-columns: 1fr;
   }
 
   .create-allegheny-county-invoice-page .section-heading-with-action {
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns:
+      42px minmax(0, 1fr);
   }
 
   .create-allegheny-county-invoice-page .section-heading-with-action .add-product {
@@ -411,7 +927,15 @@
   .create-allegheny-county-invoice-page .invoice-button {
     width: 100%;
   }
+
+  .create-allegheny-county-invoice-page .notes-group textarea {
+    min-height: 110px;
+  }
 }
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
 
 @media (prefers-reduced-motion: reduce) {
   .create-allegheny-county-invoice-page *,

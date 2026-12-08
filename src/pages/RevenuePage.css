@@ -2,6 +2,7 @@
   --report-ink: #1d1d1f;
   --report-muted: #606065;
   --report-border: #e2e2e2;
+
   max-width: 1400px;
   margin: 0 auto;
   padding: 32px;
@@ -9,8 +10,19 @@
   text-align: left;
 }
 
-.revenue-header { margin-bottom: 30px; }
-.revenue-header h1 { margin: 4px 0 8px; font-size: 36px; color: white;}
+/* =========================
+   HEADER
+   ========================= */
+
+.revenue-header {
+  margin-bottom: 30px;
+}
+
+.revenue-header h1 {
+  margin: 4px 0 8px;
+  font-size: 36px;
+  color: white;
+}
 
 .revenue-eyebrow,
 .jurisdiction-label {
@@ -18,11 +30,22 @@
   color: var(--report-muted);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.revenue-description { margin: 0; color: var(--report-muted); }
+.revenue-description {
+  margin: 0;
+  color: #d1d5db;
+}
+
+.revenue-header .revenue-eyebrow {
+  color: #d8a928;
+}
+
+/* =========================
+   REPORT CONTROLS
+   ========================= */
 
 .revenue-page .report-controls {
   display: flex;
@@ -35,8 +58,15 @@
   border-radius: 12px;
 }
 
-.revenue-page .control-group { display: grid; gap: 7px; }
-.revenue-page .control-group label { font-size: 13px; font-weight: 700; }
+.revenue-page .control-group {
+  display: grid;
+  gap: 7px;
+}
+
+.revenue-page .control-group label {
+  font-size: 13px;
+  font-weight: 700;
+}
 
 .revenue-page .control-group :is(select, input) {
   box-sizing: border-box;
@@ -57,38 +87,91 @@
   text-align: right;
 }
 
-.selected-period span { color: var(--report-muted); font-size: 12px; }
-.selected-period strong { font-size: 18px; }
+.selected-period span {
+  color: var(--report-muted);
+  font-size: 12px;
+}
 
-.summary-grid,
-.jurisdiction-grid,
-.breakdown-grid { display: grid; gap: 16px; }
+.selected-period strong {
+  font-size: 18px;
+}
 
-.summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.jurisdiction-grid,
-.breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* =========================
+   DASHBOARD GRIDS
+   ========================= */
 
-.summary-grid,
-.jurisdiction-grid,
-.breakdown-section,
-.chart-section { margin-bottom: 24px; }
+.revenue-page :is(
+  .summary-grid,
+  .jurisdiction-grid,
+  .breakdown-grid
+) {
+  display: grid;
+  gap: 16px;
+}
 
-.summary-card,
-.report-card,
-.breakdown-card,
-.chart-section,
-.report-actions {
+.revenue-page .summary-grid {
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+}
+
+.revenue-page :is(
+  .jurisdiction-grid,
+  .breakdown-grid
+) {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+.revenue-page :is(
+  .summary-grid,
+  .jurisdiction-grid,
+  .breakdown-section,
+  .chart-section
+) {
+  margin-bottom: 24px;
+}
+
+.revenue-page :is(
+  .summary-card,
+  .report-card,
+  .breakdown-card,
+  .chart-section,
+  .report-actions
+) {
   padding: 20px;
   background: white;
   border: 1px solid var(--report-border);
   border-radius: 12px;
 }
 
+/* =========================
+   SUMMARY CARDS
+   ========================= */
+
 .summary-card span,
-.summary-card strong { display: block; margin-bottom: 6px; }
-.summary-card span { color: var(--report-muted); font-size: 13px; font-weight: 700; }
-.summary-card strong { font-size: 26px; overflow-wrap: anywhere; }
-.summary-card small { color: var(--report-muted); }
+.summary-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.summary-card span {
+  color: var(--report-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summary-card strong {
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.summary-card small {
+  color: var(--report-muted);
+}
+
+/* =========================
+   JURISDICTION CARDS
+   ========================= */
 
 .report-card-header {
   display: flex;
@@ -99,7 +182,9 @@
 }
 
 .report-card-header h2,
-.section-title h2 { margin: 4px 0 0; }
+.section-title h2 {
+  margin: 4px 0 0;
+}
 
 .invoice-count {
   padding: 6px 10px;
@@ -111,7 +196,9 @@
 }
 
 .report-values,
-.breakdown-card dl { margin: 0; }
+.breakdown-card dl {
+  margin: 0;
+}
 
 .report-values div,
 .breakdown-card dl div {
@@ -123,10 +210,16 @@
 }
 
 .report-values dt,
-.breakdown-card dt { color: var(--report-muted); }
+.breakdown-card dt {
+  color: var(--report-muted);
+}
 
 .report-values dd,
-.breakdown-card dd { margin: 0; font-weight: 700; text-align: right; }
+.breakdown-card dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
 
 .report-values .report-total {
   padding-top: 17px;
@@ -134,9 +227,27 @@
   font-size: 18px;
 }
 
-.section-title { margin-bottom: 14px; }
-.breakdown-card h3 { margin-top: 0; }
-.chart-container { position: relative; height: 380px; width: 100%; }
+/* =========================
+   BREAKDOWN AND CHART
+   ========================= */
+
+.section-title {
+  margin-bottom: 14px;
+}
+
+.breakdown-card h3 {
+  margin-top: 0;
+}
+
+.chart-container {
+  position: relative;
+  height: 380px;
+  width: 100%;
+}
+
+/* =========================
+   REPORT ACTIONS
+   ========================= */
 
 .report-actions {
   display: flex;
@@ -145,8 +256,15 @@
   gap: 20px;
 }
 
-.report-actions h2 { margin: 0 0 5px; }
-.report-actions p { margin: 0; color: var(--report-muted); font-size: 14px; }
+.report-actions h2 {
+  margin: 0 0 5px;
+}
+
+.report-actions p {
+  margin: 0;
+  color: var(--report-muted);
+  font-size: 14px;
+}
 
 .revenue-page .export-button {
   flex-shrink: 0;
@@ -154,34 +272,159 @@
   padding: 12px 20px;
   border: 0;
   border-radius: 8px;
-  background: #1d1d1f;
-  color: white;
+  background: #d8a928;
+  color: #17130a;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.revenue-page :is(button, input, select):focus-visible {
-  outline: 2px solid #185942;
+.revenue-page :is(
+  button,
+  input,
+  select
+):focus-visible {
+  outline: 2px solid #b58a18;
   outline-offset: 3px;
 }
 
-@media (max-width: 900px) {
-  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* =========================
+   TAX REPORT MODAL
+   ========================= */
 
-  .jurisdiction-grid,
-  .breakdown-grid { grid-template-columns: 1fr; }
+.revenue-page .tax-report-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  background: #080d18bb;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+  overflow: auto;
 }
+
+.revenue-page .tax-report-dialog {
+  box-sizing: border-box;
+
+  width: min(540px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+
+  box-shadow: 0 20px 70px #0005;
+}
+
+.tax-report-dialog h2 {
+  margin: 0 0 8px;
+}
+
+.tax-report-dialog p {
+  color: var(--report-muted);
+  line-height: 1.5;
+}
+
+.tax-report-dialog fieldset {
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+
+  display: grid;
+  gap: 14px;
+}
+
+.tax-report-dialog label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tax-report-dialog :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+
+  padding: 10px;
+  background: #f7f8fa;
+  color: #172033;
+  font: inherit;
+}
+
+.tax-report-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tax-report-buttons button {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.tax-report-buttons button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 900px) {
+  .revenue-page .summary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .revenue-page :is(
+    .jurisdiction-grid,
+    .breakdown-grid
+  ) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   MOBILE
+   ========================= */
 
 @media (max-width: 600px) {
-  .revenue-page { padding: 18px; }
-  .revenue-header h1 { font-size: 29px; }
-  .summary-grid { grid-template-columns: 1fr; }
+  .revenue-page {
+    padding: 18px;
+  }
+
+  .revenue-header h1 {
+    font-size: 29px;
+  }
+
+  .revenue-page .summary-grid {
+    grid-template-columns: 1fr;
+  }
 
   .revenue-page .report-controls,
-  .report-actions { align-items: stretch; flex-direction: column; }
+  .report-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
 
-  .selected-period { margin-left: 0; text-align: left; }
-  .chart-container { height: 300px; }
+  .selected-period {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .chart-container {
+    height: 300px;
+  }
 }
-

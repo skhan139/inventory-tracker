@@ -423,11 +423,39 @@
   font-size: 0.88rem;
 }
 
-.view-invoices-page .invoice-item > p:nth-of-type(3) {
+.view-invoices-page .invoice-item > p.invoice-total {
   margin-top: 12px;
   color: var(--text);
   font-size: 1.05rem;
   font-weight: 800;
+}
+
+/* Invoice notes */
+
+.view-invoices-page .invoice-notes {
+  min-width: 0;
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 11px;
+  background: var(--surface-muted);
+}
+
+.view-invoices-page .invoice-notes h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.view-invoices-page .invoice-notes p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Invoice actions */
