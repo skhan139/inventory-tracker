@@ -81,8 +81,7 @@ const renderInvoiceNotes = (
       ? invoice.notes.trim()
       : '';
 
-  // Older invoices and invoices without notes
-  // do not display an empty notes section.
+  // Do not display an empty notes section.
   if (!notes) {
     return startY;
   }
@@ -196,9 +195,18 @@ const renderInvoiceNotes = (
     doc.setFontSize(10);
     doc.setTextColor(55, 65, 81);
 
-    pageLines.forEach((line, index) => {
+    /*
+     * Use a regular for loop instead of forEach
+     * to avoid the ESLint no-loop-func warning.
+     */
+
+    for (
+      let index = 0;
+      index < pageLines.length;
+      index++
+    ) {
       doc.text(
-        line,
+        pageLines[index],
         margin + padding,
         currentY +
           padding +
@@ -206,7 +214,7 @@ const renderInvoiceNotes = (
           3 +
           index * lineHeight
       );
-    });
+    }
 
     lineIndex += pageLines.length;
     currentY += boxHeight;
@@ -397,7 +405,7 @@ const createInvoicePDF = (
 
   // New invoices do not display a discount row.
   // Older invoices retain their original discount
-  // information when a discount was actually applied.
+  // information when a discount was applied.
 
   if (historicalDiscount !== 0) {
     rows.push([
